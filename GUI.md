@@ -80,6 +80,15 @@ My configuration can be found in [dotfiles](TODO).
 
 ## 4. Add-ons
 
-To extend functionality and improve usability, the following apps and scripts are used:
+To extend functionality and improve usability, the following [apps and scripts](https://github.com/swaywm/sway/wiki/Useful-add-ons-for-sway) are used:
 
-TODO: https://chatgpt.com/c/6974f63d-3608-832c-8835-8426e97d1b0c
+- `waybar` - customizable status bar, displaying system information such as workspaces, CPU, memory, battery, network, and audio
+- `swaylock` - screen locking utility, used to secure the session when the system is idle or manually locked
+- `swayidle` - idle management daemon, used to trigger actions such as screen locking, display power-off (DPMS), or system suspend after inactivity
+- `swaybg` - wallpaper utility, used to set background images or solid colors for outputs
+- `rofi` - fast application launcher and window switcher
+  - `rofi-calc` – calculator mode plugin for quick calculations
+  - `rofi-emoji` – emoji picker plugin for inserting Unicode emojis
+- `alacritty` - GPU-accelerated terminal emulator focused on performance and simplicity
+- `mako` - notification daemon, providing desktop notifications for applications
+- `brightnessctl` - command-line utility to control display backlight and LED brightness, commonly bound to keyboard shortcuts
