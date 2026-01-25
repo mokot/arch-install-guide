@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./static/logo.png" alt="Arch Linux Logo" width="420">
+  <img src="./static/arch-logo.png" alt="Arch Linux Logo" width="420">
 </div>
 
 # Arch Linux Installation Guide
