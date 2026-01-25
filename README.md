@@ -1288,6 +1288,46 @@ makepkg -si
 rm -rf ~/yay
 ```
 
+### 6.15 Zsh
+
+[Zsh](https://wiki.archlinux.org/title/Zsh) is a powerful shell that functions both as an interactive shell and as a scripting language interpreter.
+
+Before starting, check which shell you are currently using:
+
+```bash
+echo $SHELL
+```
+
+Install Zsh:
+
+```bash
+pacman -S zsh
+```
+
+After installation, start it manually:
+
+```bash
+zsh
+```
+
+On first launch, Zsh may display the `zsh-newuser-install` configuration wizard, which guides you through a basic setup. If the wizard does not appear automatically, you can invoke it manually:
+
+```bash
+autoload -Uz zsh-newuser-install
+zsh-newuser-install -f
+```
+
+Next, [change your default shell](https://wiki.archlinux.org/title/Command-line_shell#Changing_your_default_shell) to `/usr/bin/zsh`:
+
+```bash
+chsh -l
+chsh -s /usr/bin/zsh
+```
+
+Log out and log back in for the change to take effect.
+
+For additional completion definitions beyond the defaults, you may also want to install the `zsh-completions` package.
+
 ## 7. Hardware Specifics
 
 This guide assumes the system is running on a [**Lenovo Thinkpad X1 Carbon (Gen 7)**](<https://wiki.archlinux.org/title/Lenovo_ThinkPad_X1_Carbon_(Gen_7)>). While Arch Linux works well out of the box, a few model-specific adjustments improve power management, firmware support, and authentication features.
