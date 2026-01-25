@@ -1401,4 +1401,9 @@ Rather than extending this document indefinitely, the remaining topics are split
 
 These documents are optional, but together they describe the default environment this system is built around.
 
-TODO - linki na ostale
+For further reading:
+
+- [Initial System Configuration and Layout](./docs/SYSTEM.md)
+- [Graphical User Interface Setup](./docs/GUI.md)
+- [Essential Applications](./docs/APPS.md)
+- [Nix and Development Environments](./docs/NIX.md)
