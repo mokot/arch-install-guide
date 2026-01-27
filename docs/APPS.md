@@ -1,6 +1,6 @@
 # Essential Applications
 
-This chapter documents the **essential applications** I want available on day one of a fresh Arch Linux installation. The goal is not to be exhaustive, but to provide a **sane, minimal baseline** so I don’t have to rediscover tools on every setup.
+This page documents the **essential applications** I want available on day one of a fresh Arch Linux installation. The goal is not to be exhaustive, but to provide a **sane, minimal baseline** so I don’t have to rediscover tools on every setup.
 
 > **Note**: The authoritative and up‑to‑date package list lives in my dotfiles. This section is intentionally curated and stable.
 
