@@ -64,8 +64,8 @@ These are preference-ordered sets (separated with `:`) of directories for config
 
 | Variable          | Purpose                                       | Default                       |
 | ----------------- | --------------------------------------------- | ----------------------------- |
-| `XDG_DATA_DIRS`   | Directories to search for system-wide data    | `/usr/local/share:/usr/share` |
 | `XDG_CONFIG_DIRS` | Directories to search for system-wide configs | `/etc/xdg`                    |
+| `XDG_DATA_DIRS`   | Directories to search for system-wide data    | `/usr/local/share:/usr/share` |
 
 ### 2.3 Custom Directories
 
@@ -92,13 +92,13 @@ All user and system configurations are versioned in a **centralized dotfiles rep
 │   ├── ...
 │   └── zsh/
 ├── .local/
-│   ├── bin/          # User scripts and executables
-│   └── share/        # Fonts, icons, themes, wallpapers, stateful data
+│   ├── bin/
+│   └── share/
 ├── .system/
-│   ├── pacman/       # Package lists
+│   ├── pacman/
 │   ├── ...
-│   ├── scripts/      # Installation/bootstrap/maintenance scripts
-│   └── systemd/      # User/system services and timers
+│   ├── scripts/
+│   └── systemd/
 ├── docs/
 └── README.md
 ```
