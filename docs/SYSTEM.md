@@ -83,7 +83,7 @@ export PATH="$XDG_BIN_HOME:$PATH"
 
 ## 3. Dotfiles
 
-All user and system configurations are versioned in a **centralized dotfiles repository** in the form of [dotfiles](https://wiki.archlinux.org/title/Dotfiles) directory. My layout:
+All user and system configurations are versioned in a **centralized dotfiles repository** in the form of [dotfiles](https://wiki.archlinux.org/title/Dotfiles) directory. My conceptual layout:
 
 ```text
 .dotfiles/
@@ -107,6 +107,8 @@ All user and system configurations are versioned in a **centralized dotfiles rep
 - `.local/bin/` → personal scripts, CLI utilities, dev helpers
 - `.local/share/` → fonts, icons, GTK/QT themes, wallpapers, persistent app data
 - `.system/` → system-level configs; to be manually deployed to `/etc`, `/usr/local/bin`, `/etc/systemd/system`, etc.efinitions
+
+> _**Info:** With the help of `.stowrc` files, I can manage custom target directories._
 
 ### 3.1 Managing Dotfiles
 
