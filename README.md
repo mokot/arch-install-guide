@@ -1067,7 +1067,15 @@ pacman -S \
 [PipeWire](https://wiki.archlinux.org/title/PipeWire) is a multimedia framework. It can capture and playback bot audio and video. We will use it as a [sound system](https://wiki.archlinux.org/title/Sound_system). Install and enable it:
 
 ```bash
-pacman -S pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber
+pacman -S \
+  sof-firmware \
+  alsa-utils \
+  alsa-plugins \
+  pipewire \
+  pipewire-alsa \
+  pipewire-pulse \
+  pipewire-jack \
+  wireplumber
 systemctl --user enable pipewire pipewire-pulse wireplumber
 ```
 
