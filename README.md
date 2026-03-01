@@ -655,7 +655,7 @@ echo yourhostname > /etc/hostname
 127.0.1.1   yourhostname
 ```
 
-Enable NetworkManager and configure it with `nmtui` (or `nmcli`):
+Enable NetworkManager and configure it with CLI `nmcli` (or if you prefer TUI `nmtui` / GUI `network-manager-applet`):
 
 ```bash
 systemctl enable NetworkManager
@@ -1090,7 +1090,7 @@ pacman -S bluez bluez-utils
 systemctl enable bluetooth
 ```
 
-If you need a GUI, use [`blueman`](https://wiki.archlinux.org/title/Blueman).
+If you need a TUI use `bluetui` or if you preffer GUI, use [`blueman`](https://wiki.archlinux.org/title/Blueman).
 
 ### 6.6 Printing
 

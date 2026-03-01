@@ -1,8 +1,8 @@
 # Essential Applications
 
-This page documents the **essential applications** I want available on day one of a fresh Arch Linux installation. The goal is not to be exhaustive, but to provide a **sane, minimal baseline** so I don’t have to rediscover tools on every setup.
+This page documents the **essential applications** I want available on day one of a fresh Arch Linux installation. The goal is not to be exhaustive, but to provide a **minimal baseline** so I don’t have to rediscover tools on every setup.
 
-> **Note**: The authoritative and up‑to‑date package list lives in my dotfiles. This section is intentionally curated and stable.
+> **Note**: The up‑to‑date package list lives in my dotfiles.
 
 ## 1. Core System & Shell Environment
 
@@ -11,9 +11,8 @@ Foundational tools that define the interactive system experience.
 ### 1.1 Shell & Session
 
 - **`zsh`** — Primary shell
-- **`zinit`** — Zsh plugin manager (fast, lazy-loaded)
 - **`starship`** — Cross-shell, fast, minimal prompt
-- **`tmux`** — Terminal multiplexer for persistent workflows
+- **`zellij`** — Terminal multiplexer for persistent workflows
 
 ### 1.2 Dotfiles & System Insight
 
@@ -31,7 +30,7 @@ Foundational tools that define the interactive system experience.
 
 - **`yazi`** — Fast TUI file manager with image previews
 - **`dolphin`** — GUI file manager (fallback for complex operations)
-- **`z`** — Directory jumping based on frequency
+- **`zoxide`** — Directory jumping based on frequency
 
 ### 2.3 Archiving & Data
 
@@ -42,7 +41,7 @@ Foundational tools that define the interactive system experience.
 ### 3.1 Editors & IDEs
 
 - **`nvim`** — Primary editor
-- **`lazyvim`** — Opinionated Neovim distribution
+- **`astronvim`** — Opinionated Neovim distribution
 - **`vscode`** — GUI editor for debugging, extensions, and collaboration
 
 ### 3.2 Version Control
@@ -52,21 +51,21 @@ Foundational tools that define the interactive system experience.
 
 ### 3.3 Toolchains & Environments
 
-- **`nix`** — Reproducible development environments
+- **`devbox`** — Reproducible development environments (`nix` alternative)
 - **`direnv`** - Per-project environment loading
 - **`opencode`** — Lightweight code exploration / reference tool
 - **`just`** - Modern `make` replacement for task automation
 
 ### 3.4 API & Networking
 
-- **`postman`** - API testing and inspection tool
+- **`bruno`** - API testing and inspection tool (`postman` alternative)
 - **`httpie`** - CLI HTTP client
 
 ## 4. Internet & Communication
 
 ### 4.1 Browsers
 
-- **`firefox`** — Primary browser
+- **`firefox`** — Primary browser with `arkenfox` configuration
 - **`chromium`** — Secondary / compatibility browser
 - **`tor-browser`** — Privacy-focused browsing
 - **`w3m`** — Terminal-based web browser
