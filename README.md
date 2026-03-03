@@ -131,7 +131,7 @@ After booting, you will be logged in as **root** and presented with a [**shell**
 
 ### 3.5 Verify Boot Mode (UEFI)
 
-Arch installation differs significantly between UEFI and BIOS. This guide assumes [**UEFI**](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface).
+Arch installation differs significantly between UEFI and BIOS. This guide assumes an [**UEFI**](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface) system.
 
 Check if UEFI is active:
 
@@ -281,14 +281,14 @@ Disk: /dev/nvme0n1
 ├─ nvme0n1p2 → Linux filesystem (ext4, /boot)
 └─ nvme0n1p3 → LUKS encrypted container
     └─ Volume Group: vg
-        ├─ swap → 16 GiB  (match RAM if using hibernation)
+        ├─ swap → 16 GiB  (match RAM size if using hibernation)
         ├─ root → 64 GiB  (/)
         └─ home → rest    (/home)
 ```
 
 ### 4.3 Partition the Disk
 
-This example uses [`fdisk`](https://wiki.archlinux.org/title/Fdisk). [Alternatives](https://wiki.archlinux.org/title/Partitioning#Partitioning_tools) such as `cfdisk`, `gdisk`, or `cgdisk` are perfectly fine.
+This example uses [`fdisk`](https://wiki.archlinux.org/title/Fdisk). [Alternatives](https://wiki.archlinux.org/title/Partitioning#Partitioning_tools) such as `cfdisk`, `gdisk`, or `cgdisk` are also fine.
 
 ```bash
 fdisk /dev/nvme0n1
@@ -371,7 +371,7 @@ v
 w
 ```
 
-Lastly you can verify new layout:
+Lastly, you can verify new layout:
 
 ```bash
 fdisk -l /dev/nvme0n1
