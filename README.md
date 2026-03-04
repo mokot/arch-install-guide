@@ -502,7 +502,7 @@ This section installs Arch Linux **into `/mnt`**, then transitions into the new 
 
 ### 5.1 Install Base Packages
 
-This initial package selection in [`pacstrap`](https://wiki.archlinux.org/title/Pacstrap) only needs to include what is required for the system to boot (`base`, `linux`, `linux-firmware`). All other software can be installed or replaced post-installation.
+This initial package selection in [`pacstrap`](https://wiki.archlinux.org/title/Pacstrap) only needs to include what is required for the system to boot (`base`, `linux`, `linux-firmware`). All other software can be installed or in replaced post-installation.
 
 Recommended package set:
 
@@ -626,7 +626,7 @@ locale-gen
 
 Set system language in `/etc/locale.conf`:
 
-```bash
+```text
 LANG=en_US.UTF-8
 LANGUAGE=en_US:en:C:sl_SI
 LC_TIME=en_DK.UTF-8
@@ -635,7 +635,7 @@ LC_COLLATE=C.UTF-8
 
 Set keyboard layout in `/etc/vconsole.conf`:
 
-```bash
+```text
 KEYMAP=us
 ```
 
@@ -647,9 +647,9 @@ Set hostname:
 echo yourhostname > /etc/hostname
 ```
 
-(Optional but recommended) `/etc/hosts`:
+Optionally but recommended edit `/etc/hosts`:
 
-```bash
+```text
 127.0.0.1   localhost
 ::1         localhost
 127.0.1.1   yourhostname
@@ -722,7 +722,7 @@ Edit [mkinitcpio](https://wiki.archlinux.org/title/Mkinitcpio) configuration:
 vim /etc/mkinitcpio.conf
 ```
 
-Ensure HOOKS look like [this](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#Configuring_mkinitcpio_3) (order matters) (add `sd-encrypt lvm2` between `block` and `filesystems`):
+Ensure HOOKS look like [this](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#Configuring_mkinitcpio_3) (order matters, add `sd-encrypt lvm2` between `block` and `filesystems`):
 
 ```text
 HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt lvm2 filesystems fsck)
@@ -768,7 +768,7 @@ Pick the partition which holds the LVM containing the root file system.
 
 Set the [kernel parameters](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#Configuring_the_boot_loader_2) in `/etc/default/grub`, so that the initramfs can unlock the encrypted root partition:
 
-```bash
+```text
 GRUB_CMDLINE_LINUX="... rd.luks.name=<UUID>=cryptlvm root=/dev/mapper/vg-root"
 ```
 
@@ -839,9 +839,9 @@ Find swap UUID:
 blkid -s UUID -o value /dev/mapper/vg-swap
 ```
 
-Add resume parameter:
+Add resume parameter to `/etc/default/grub`:
 
-```bash
+```text
 GRUB_CMDLINE_LINUX="... resume=/dev/mapper/vg-swap"
 ```
 
@@ -867,7 +867,7 @@ Check the PCI devices to verify the GPU type:
 lspci | grep -E "VGA|3D|Display"
 ```
 
-For Interl (or AMD) GPU:
+For Intel (or AMD) GPU:
 
 ```bash
 pacman -S mesa mesa-utils
@@ -875,7 +875,7 @@ pacman -S mesa mesa-utils
 
 If you have Nvidia GPU:
 
-```
+```bash
 pacman -S nvidia nvidia-utils
 ```
 
@@ -1002,7 +1002,7 @@ This enables package signature verification, which is mandatory for secure insta
 
 #### 6.1.1 Pacman Hooks
 
-Optionally, you can configure [`pacman` hooks](https://wiki.archlinux.org/title/Pacman#Hooks) in `/etc/pacman.d/hooks` to automate tasks after package operations. Useful hooks:
+Optionally, you can configure `pacman` [hooks](https://wiki.archlinux.org/title/Pacman#Hooks) in `/etc/pacman.d/hooks` to automate tasks after package operations. Useful hooks:
 
 - Clearing the package cache – automatically remove old cached packages to save disk space
 - Keeping a package list – maintain a record of installed packages for backups or system replication
@@ -1032,7 +1032,7 @@ reflector \
   --save /etc/pacman.d/mirrorlist
 ```
 
-Optional: limit to nearby countries:
+Optionally limit to nearby countries:
 
 ```text
 --country Slovenia,Austria,Germany
@@ -1090,7 +1090,7 @@ pacman -S bluez bluez-utils
 systemctl enable bluetooth
 ```
 
-If you need a TUI use `bluetui` or if you preffer GUI, use [`blueman`](https://wiki.archlinux.org/title/Blueman).
+If you need a TUI use `bluetui`, or if you preffer GUI use [`blueman`](https://wiki.archlinux.org/title/Blueman).
 
 ### 6.6 Printing
 
@@ -1144,7 +1144,7 @@ If you need a GUI, use `gufw`.
 
 ### 6.9 SSD Optimization
 
-Enable pariodical [TRIM](https://wiki.archlinux.org/title/Solid_state_drive#TRIM) to maintain SSD performance.
+Enable periodical [TRIM](https://wiki.archlinux.org/title/Solid_state_drive#TRIM) to maintain SSD performance.
 
 First open the LUKS device. If already opened, refresh it:
 
@@ -1179,7 +1179,7 @@ cryptsetup benchmark
 
 ### 6.10 LUKS Keyfile
 
-If you decided to have encrypted boot partition. While GRUB asks for a passphrase to unlock the LUKS encrypted partition, the partition unlock is not passed on to the initramfs. You can [avoid this](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#Avoiding_having_to_enter_the_passphrase_twice) by creating a keyfile and adding it as LUKS key ([alternative](https://wiki.archlinux.org/title/GRUB/Tips_and_tricks#Decrypt_LUKS_protected_disk_with_the_TPM)):
+Relevant if you decided to have encrypted boot partition. While GRUB asks for a passphrase to unlock the LUKS encrypted partition, the partition unlock is not passed on to the initramfs. You can [avoid this](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#Avoiding_having_to_enter_the_passphrase_twice) by creating a keyfile and adding it as LUKS key ([alternative](https://wiki.archlinux.org/title/GRUB/Tips_and_tricks#Decrypt_LUKS_protected_disk_with_the_TPM)):
 
 ```bash
 dd bs=512 count=4 if=/dev/random iflag=fullblock | install -m 0600 /dev/stdin /etc/cryptsetup-keys.d/cryptlvm.key
@@ -1334,7 +1334,7 @@ chsh -s /usr/bin/zsh
 
 Log out and log back in for the change to take effect.
 
-For additional completion definitions beyond the defaults, you may also want to install the `zsh-completions` package.
+For additional completion definitions beyond the defaults, you may also want to install the `zsh-completions` package. This can also be done using plugins.
 
 ## 7. Hardware Specifics
 
