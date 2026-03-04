@@ -76,7 +76,7 @@ cp /etc/sway/config ~/.config/sway/config
 
 From here, you can customize keybindings, input devices, outputs, bars, and startup applications. For detailed configuration options and examples, check the references.
 
-My configuration can be found in [dotfiles](TODO).
+My configuration can be found in [dotfiles](https://github.com/mokot/dotfiles).
 
 ## 4. Add-ons
 
