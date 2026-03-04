@@ -4,7 +4,7 @@
 
 # Nix and Development Environments
 
-No need to worry. I am not installing NixOs (yet). This guide explains how to use the **[Nix](https://nix.dev/) package manager** on **Arch Linux** strictly for **development environments**.
+No need to worry. I am not installing NixOs (yet). This guide explains how to use the **[Nix](https://nix.dev/) package manager** on **Arch Linux** strictly for **development environments**. Alternatively you can use [`devbox`](https://github.com/jetify-com/devbox) that uses Nix underneath, but is much more simple to set up.
 
 The goal is to achieve **reproducible, declarative, and isolated development setups**, while keeping Arch in charge of your base system.
 
@@ -65,7 +65,7 @@ nix-channel --add https://nixos.org/channels/nixpkgs-unstable
 nix-channel --update
 ```
 
-If you plan to use [**flakes**](https://nixos.wiki/wiki/flakes), channels become optional.
+If you plan to use [**flakes**](https://nixos.wiki/wiki/flakes), channels becomes optional.
 
 Also, by default, Nix only uses one builder. Allow Nix to use as many jobs as the number of CPUs by adding `max-jobs = auto` to `/etc/nix/nix.conf`.
 
