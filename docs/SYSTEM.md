@@ -1,8 +1,8 @@
 # System Configuration & Layout
 
-I aim for a clean, scalable, and reproducible system layout for any Linux environment, fully aligned with the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/), while also supporting:
+I prefer a clean, scalable, and reproducible system layout for any Linux environment, fully aligned with the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/), while also supporting:
 
-- Personal vs work separation
+- Personal and work separation
 - Clear distinction between system scripts, user scripts, and project tooling
 - Centralized dotfiles management
 - Long-term maintainability and portability
@@ -41,7 +41,7 @@ In addition to the default directories, I like to create a `Projects` folder and
 
 ## 2. XDG Base Directory Specification
 
-[XDG base directory specification](https://wiki.archlinux.org/title/XDG_Base_Directory) defines a set of environment variables that are [supported](https://wiki.archlinux.org/title/XDG_Base_Directory#Support) defines a set of environment variables that many applications support. These should be defined in your shell profile (`.zshenv`):
+[XDG base directory specification](https://wiki.archlinux.org/title/XDG_Base_Directory) defines a set of environment variables that are [supported](https://wiki.archlinux.org/title/XDG_Base_Directory#Support) by many applications. These should be defined in your shell profile (`.zshenv`):
 
 ### 2.1 User Directories
 
@@ -78,7 +78,7 @@ export PATH="$XDG_BIN_HOME:$PATH"
 
 **Notes:**
 
-- `$HOME/.local/bin` may contain architecture-specific binaries; if `$HOME` is shared between systems, be aware of potential compatibility issues.
+- `$HOME/.local/bin` may contain architecture-specific binaries, if `$HOME` is shared between systems, be aware of potential compatibility issues.
 - All personal scripts, CLI utilities, and development helpers should reside here.
 
 ## 3. Dotfiles
