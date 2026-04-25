@@ -55,7 +55,7 @@ Foundational tools that define the interactive system experience.
 - **`nix`** — Reproducible development environments
 - **`direnv`** - Per-project environment loading
 - **`opencode`** — Lightweight code exploration / reference tool
-- **`just`** - Modern `make` replacement for task automation
+- **`task`** - Modern `make` replacement for workflow automation (alternative `just`)
 
 ### 3.4 API & Networking
 
